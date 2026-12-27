@@ -7,3 +7,9 @@ export const usersTable = pgTable("users", {
   email: varchar({ length: 255 }).notNull().unique(),
   phone: varchar({ length: 20 }).unique(),
 });
+
+// To select or read from database
+export type User = typeof usersTable.$inferSelect;
+
+// To insert or create, delete and update from database
+export type NewUser = typeof usersTable.$inferInsert;

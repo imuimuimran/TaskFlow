@@ -82,27 +82,48 @@
 
 // Get all of specific database
 
-import { eq } from "drizzle-orm";
-import { db } from "./db/index";
-import { usersTable } from "./db/schema/users";
+// import { eq } from "drizzle-orm";
+// import { db } from "./db/index";
+// import { usersTable } from "./db/schema/users";
 
-const main = async () => {
-  const users = await db.select().from(usersTable);
-  console.log("All:", users);
+// const main = async () => {
+//   const users = await db.select().from(usersTable);
+//   console.log("All:", users);
 
-  const [john] = await db
-    .select()
-    .from(usersTable)
-    .where(eq(usersTable.email, "john@gmail.com"));
-  console.log("John:", john);
+//   const [john] = await db
+//     .select()
+//     .from(usersTable)
+//     .where(eq(usersTable.email, "john@gmail.com"));
+//   console.log("John:", john);
 
-  if (!john) {
-    console.log("Not found");
-  } else {
-    console.log(john.name);
-  }
+//   if (!john) {
+//     console.log("Not found");
+//   } else {
+//     console.log(john.name);
+//   }
 
-  await db.$client.end();
-};
+//   await db.$client.end();
+// };
 
-main();
+// main();
+
+// Update & Delete database
+
+// import { eq } from "drizzle-orm";
+// import { db } from "./db/index";
+// import { usersTable } from "./db/schema/users";
+
+// const main = async () => {
+//   const [updated] = await db
+//     .update(usersTable)
+//     .set({ age: 33 })
+//     .where(eq(usersTable.email, "john@gmail.com"))
+//     .returning();
+//   console.log("Updated:", updated);
+
+//   await db.delete(usersTable).where(eq(usersTable.email, "karimmia@gmail.com"));
+
+//   await db.$client.end();
+// };
+
+// main();
